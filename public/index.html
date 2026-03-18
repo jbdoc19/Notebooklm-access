@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM Access</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">📓</span>
+        <h1>NotebookLM Access</h1>
+      </div>
+
+      <section class="config-section">
+        <h2>MCP Server</h2>
+        <label for="mcp-url">Server URL</label>
+        <input
+          id="mcp-url"
+          type="url"
+          placeholder="http://localhost:8080/sse"
+          value=""
+        />
+        <div class="button-row">
+          <button id="btn-connect" class="btn btn-primary">Connect</button>
+          <button id="btn-disconnect" class="btn btn-secondary" disabled>Disconnect</button>
+        </div>
+        <div id="connection-status" class="status-badge status-disconnected">
+          ● Disconnected
+        </div>
+      </section>
+
+      <section class="config-section">
+        <h2>OpenAI Settings</h2>
+        <label for="openai-key">API Key</label>
+        <input
+          id="openai-key"
+          type="password"
+          placeholder="sk-…"
+          autocomplete="off"
+        />
+        <label for="openai-model">Model</label>
+        <select id="openai-model">
+          <option value="gpt-4o" selected>gpt-4o</option>
+          <option value="gpt-4o-mini">gpt-4o-mini</option>
+          <option value="gpt-4-turbo">gpt-4-turbo</option>
+          <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+        </select>
+      </section>
+
+      <section class="config-section tools-section" id="tools-section" hidden>
+        <h2>Available Tools</h2>
+        <ul id="tools-list" class="tools-list"></ul>
+      </section>
+
+      <button id="btn-clear" class="btn btn-ghost btn-full">🗑 Clear Chat</button>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area">
+      <div id="messages" class="messages">
+        <div class="welcome-message">
+          <span class="welcome-icon">📓</span>
+          <h2>Welcome to NotebookLM Access</h2>
+          <p>
+            Connect your NotebookLM MCP server using the sidebar, enter your
+            OpenAI API key, then start chatting to interact with your notebooks.
+          </p>
+          <p class="hint">
+            💡 Don't have an MCP server? See
+            <a
+              href="https://github.com/modelcontextprotocol/servers"
+              target="_blank"
+              rel="noopener noreferrer"
+              >MCP Servers</a
+            >
+            for available server implementations.
+          </p>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-form">
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="Ask anything about your notebooks…"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="btn-send" class="btn btn-primary btn-send">
+          Send
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
